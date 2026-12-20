@@ -112,7 +112,7 @@ $("f").addEventListener("submit",async e=>{
   C.forEach(c=>{if(!(c.n in body))body[c.n]="–"});
   $("save").disabled=true;msg("Wird gesendet …");
   try{
-    const r=await fetch("https://formsubmit.co/ajax/"+["al.turing26","gmail.com"].join("@"),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});
+    const r=await fetch("https://formsubmit.co/ajax/55732fcae2bdf0298a251862ac0b223f",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||String(j.success)==="false")throw 0;
     msg("Danke, "+name+"! Deine Antwort ist angekommen.");$("f").reset();
