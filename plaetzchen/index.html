@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plätzchen-Umfrage</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf3ea,#1d110b);--ink:light-dark(#2b170e,#f6e9dc);--soft:light-dark(#7a5a48,#c9ab96);--card:light-dark(#fff,#2a1a12);--line:light-dark(#ead8c6,#4a3023);--hero:#4a2417;--acc:#ff5f8a;--ok:#2f8f5b;--no:#b8423a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--hero);color:#fff3e6;padding:34px 0 30px;position:relative;overflow:hidden}
+header h1{font-size:clamp(34px,7vw,52px)}
+header p{margin:10px 0 0;max-width:560px;color:#f1d6c4;font-size:17px}
+header svg.deco{position:absolute;right:-30px;top:-20px;width:240px;opacity:.9}
+@media(max-width:600px){header svg.deco{width:150px;right:-40px;top:-10px;opacity:.5}}
+</style>
+<header>
+  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true">
+    <polygon points="100,18 120,72 178,72 131,106 149,162 100,128 51,162 69,106 22,72 80,72" fill="#c98a4e"/>
+    <polygon points="100,34 115,76 160,76 124,102 138,146 100,120 62,146 76,102 40,76 85,76" fill="#fff6ee"/>
+  </svg>
+  <div class="wrap">
+    <h1>Welche Plätzchen magst du?</h1>
+    <p>Namen eintragen, bei jeder Sorte „mag ich“, „ist ok“ oder „lieber nicht“ antippen, speichern. Wenn du deine Meinung änderst, schick das Formular einfach nochmal ab.</p>
+  </div>
+</header>
+
+<style>
+main{padding:26px 0 10px}
+.name{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:22px}
+.name label{display:block;font-weight:800;margin-bottom:6px}
+.name input{width:min(100%,320px);font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.group{margin:22px 0 10px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.group h2{font-size:24px}
+.group span{color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.ck{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.ck svg{width:54px;height:54px;flex:none}
+.ck .b{flex:1}
+.grid{margin-top:8px}
+.ck h3{font-size:18px;margin-bottom:8px}
+.ch{display:flex;gap:6px;flex-wrap:wrap}
+.ch input{position:absolute;opacity:0;pointer-events:none}
+.ch label{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:2px solid var(--line);cursor:pointer;font-weight:700;font-size:15px}
+.ch input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
+.ch input.y:checked+label{background:var(--ok);border-color:var(--ok);color:#fff}
+.ch input.o:checked+label{background:#d99a2b;border-color:#d99a2b;color:#fff}
+.ch input.n:checked+label{background:var(--no);border-color:var(--no);color:#fff}
+.send{margin:24px 0 6px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.send button{background:var(--acc);color:#fff;border:0;border-radius:14px;min-height:50px;padding:0 26px;font-weight:800;font-size:17px;cursor:pointer}
+.send button:disabled{opacity:.5;cursor:default}
+#msg{font-weight:700}
+</style>
+<main class="wrap">
+  <form id="f">
+    <div class="name">
+      <div><label for="who">Dein Name</label><input id="who" autocomplete="off" placeholder="z. B. Oma Hilde" maxlength="40" required></div>
+    </div>
+    <div class="grid" id="g1"></div>
+    <div class="send"><input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button id="save" type="submit">Abschicken</button><span id="msg" role="status"></span></div>
+  </form>
+</main>
+
+
+
+<script>
+{
+const C=[
+ {id:"mandelhoernchen",n:"Mandelhörnchen",d:1,s:"horn"},
+ {id:"franzbroetchen",n:"Franzbrötchenplätzchen",d:1,s:"swirl"},
+ {id:"zimtstern",n:"Zimtstern",d:2,s:"star"},
+ {id:"lebkuchen",n:"Lebkuchen",d:2,s:"heart"},
+ {id:"mandeltaler",n:"Mandeltaler",d:2,s:"round"},
+ {id:"vanillekipferl",n:"Vanillekipferl",d:2,s:"kipf"},
+ {id:"ausstech",n:"Ausstechplätzchen",d:2,s:"tree"}
+];
+const art={
+ horn:'<path d="M10 40 Q30 6 52 38" stroke="#d29a5c" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M8 42l4-5M52 40l-4-5" stroke="#5a3220" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="20" r="2" fill="#fff3e6"/><circle cx="34" cy="17" r="2" fill="#fff3e6"/>',
+ swirl:'<circle cx="31" cy="31" r="22" fill="#d9a066"/><path d="M31 31m-4 0a4 4 0 1 1 8 0a9 9 0 1 1-18 0a14 14 0 1 1 28 0" stroke="#7a3e1d" stroke-width="3.5" fill="none"/>',
+ star:'<polygon points="31,4 38,23 58,23 42,35 48,55 31,43 14,55 20,35 4,23 24,23" fill="#9a5a2c"/><polygon points="31,11 36,25 51,25 39,34 43,49 31,40 19,49 23,34 11,25 26,25" fill="#fff6ee"/>',
+ heart:'<path d="M31 54C8 38 4 26 10 16s18-8 21 2c3-10 15-12 21-2s2 22-21 38z" fill="#7a3a1c"/><path d="M18 22c4-4 9-2 10 2M40 24c3-3 7-2 8 1" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ round:'<circle cx="31" cy="31" r="22" fill="#e6b47a"/><g fill="#fff3e6"><ellipse cx="24" cy="24" rx="5" ry="2.6" transform="rotate(-30 24 24)"/><ellipse cx="37" cy="27" rx="5" ry="2.6" transform="rotate(20 37 27)"/><ellipse cx="29" cy="38" rx="5" ry="2.6" transform="rotate(-60 29 38)"/></g>',
+ kipf:'<path d="M10 44 Q31 2 52 44 Q31 22 10 44z" fill="#f3d6a8" stroke="#e7c48c" stroke-width="2"/><g fill="#fff"><circle cx="22" cy="28" r="1.6"/><circle cx="31" cy="20" r="1.6"/><circle cx="40" cy="28" r="1.6"/><circle cx="28" cy="27" r="1.2"/><circle cx="35" cy="25" r="1.2"/></g>',
+ tree:'<polygon points="31,4 50,30 40,30 54,48 8,48 22,30 12,30" fill="#d8a46a"/><rect x="27" y="48" width="8" height="8" fill="#b07a44"/><circle cx="31" cy="20" r="2.5" fill="#ff5f8a"/><circle cx="24" cy="38" r="2.5" fill="#ff5f8a"/><circle cx="38" cy="38" r="2.5" fill="#fff"/>'
+};
+const $=i=>document.getElementById(i);
+const card=c=>`<div class="ck"><svg viewBox="0 0 62 62" aria-hidden="true">${art[c.s]}</svg><div class="b"><h3>${c.n}</h3><div class="ch" role="radiogroup" aria-label="${c.n}">
+<input type="radio" class="y" name="c-${c.id}" id="y-${c.id}" value="ja"><label for="y-${c.id}">mag ich</label>
+<input type="radio" class="o" name="c-${c.id}" id="o-${c.id}" value="ok"><label for="o-${c.id}">ist ok</label>
+<input type="radio" class="n" name="c-${c.id}" id="n-${c.id}" value="nein"><label for="n-${c.id}">lieber nicht</label></div></div></div>`;
+$("g1").innerHTML=C.map(card).join('');
+
+const msg=t=>$("msg").textContent=t;
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if($("hp").value)return;
+  const name=$("who").value.trim();if(!name){msg("Bitte zuerst deinen Namen eintragen.");return}
+  const lab={ja:"mag ich",ok:"ist ok",nein:"lieber nicht"},a={};
+  C.forEach(c=>{const s=document.querySelector(`input[name="c-${c.id}"]:checked`);if(s)a[c.n]=lab[s.value]});
+  if(!Object.keys(a).length){msg("Tipp bei mindestens einer Sorte etwas an.");return}
+  const body={Name:name,...a,_subject:"Plätzchen-Umfrage: "+name,_template:"table",_captcha:"false"};
+  C.forEach(c=>{if(!(c.n in body))body[c.n]="–"});
+  $("save").disabled=true;msg("Wird gesendet …");
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/"+["al.turing26","gmail.com"].join("@"),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)==="false")throw 0;
+    msg("Danke, "+name+"! Deine Antwort ist angekommen.");$("f").reset();
+  }catch{msg("Das hat nicht geklappt. Bitte gleich nochmal versuchen.")}
+  $("save").disabled=false;
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
