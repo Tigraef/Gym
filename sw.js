@@ -29,6 +29,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // Andere Seiten im Repo (z. B. /plaetzchen/) nicht aus dem Gym-Cache bedienen.
+  if (new URL(req.url).pathname.includes('/plaetzchen/')) return;
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
       const cached = await cache.match(req, { ignoreSearch: true });
